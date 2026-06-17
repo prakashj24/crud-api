@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: crud-api
+
+  datasource:
+    url: jdbc:h2:mem:crudapi;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  cache:
+    type: caffeine
+    cache-names:
+      - products
+      - product
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=120s
+
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        # Hard cap so a client cannot request an unbounded page (a DoS vector).
+        max-page-size: 100
+
+# Application-specific JWT settings.
+# In a real deployment the secret MUST come from an environment variable / secret manager,
+# never be committed. This default exists only so the learning project runs out of the box.
+app:
+  jwt:
+    secret: ${JWT_SECRET:Z3JhZGUtQS1zZWNyZXQta2V5LWZvci1sZWFybmluZy1zcHJpbmctYm9vdC1qd3QtZGVtby0xMjM0NTY3OA==}
+    expiration-ms: 3600000  # 1 hour
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+
+server:
+  port: 8080
+  error:
+    include-message: always
